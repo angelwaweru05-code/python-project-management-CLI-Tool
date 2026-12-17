@@ -1,0 +1,3 @@
+# Runtime dependencies (mirrors the [packages] section of Pipfile)
+rich>=13.7,<15
+python-dateutil>=2.8,<3

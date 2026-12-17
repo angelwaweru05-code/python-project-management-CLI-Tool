@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-tracker-cli"
+version = "1.0.0"
+description = "A friendly, multi-user command-line project management tool."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Angela Waweru" }]
+keywords = ["cli", "project-management", "tasks", "productivity"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Environment :: Console",
+    "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+    "rich>=13.7,<15",
+    "python-dateutil>=2.8,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10",
+    "pytest-cov>=5.0,<8",
+]
+
+[project.scripts]
+project-tracker = "project_tracker.cli:main"
+tracker = "project_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["project_tracker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
