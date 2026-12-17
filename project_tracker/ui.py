@@ -128,10 +128,10 @@ class ConsoleUI:
             f"Users ({len(users)})",
             [
                 ("ID", {"no_wrap": True, "style": "dim"}),
-                ("Name", {"style": "bold"}),
-                ("Email", {}),
-                ("Role", {}),
-                ("Projects", {"justify": "right"}),
+                ("Name", {"style": "bold", "overflow": "fold"}),
+                ("Email", {"overflow": "fold"}),
+                ("Role", {"no_wrap": True}),
+                ("Projects", {"justify": "right", "no_wrap": True}),
                 ("Created", {"no_wrap": True}),
             ],
         )
@@ -151,11 +151,11 @@ class ConsoleUI:
             title,
             [
                 ("ID", {"no_wrap": True, "style": "dim"}),
-                ("Title", {"style": "bold"}),
-                ("Owner", {}),
-                ("Status", {}),
-                ("Progress", {}),
-                ("Due", {}),
+                ("Title", {"style": "bold", "overflow": "fold"}),
+                ("Owner", {"overflow": "fold"}),
+                ("Status", {"overflow": "fold"}),
+                ("Progress", {"no_wrap": True}),
+                ("Due", {"overflow": "fold"}),
             ],
         )
         for project in projects:
@@ -184,12 +184,12 @@ class ConsoleUI:
             title,
             [
                 ("ID", {"no_wrap": True, "style": "dim"}),
-                ("Title", {"style": "bold"}),
-                ("Project", {}),
-                ("Status", {}),
-                ("Priority", {}),
-                ("Assignees", {}),
-                ("Due", {}),
+                ("Title", {"style": "bold", "overflow": "fold"}),
+                ("Project", {"overflow": "fold"}),
+                ("Status", {"overflow": "fold"}),
+                ("Priority", {"overflow": "fold"}),
+                ("Assignees", {"overflow": "fold"}),
+                ("Due", {"overflow": "fold"}),
             ],
         )
         for task in tasks:
@@ -320,11 +320,11 @@ class ConsoleUI:
         table = self._table(
             "Team workload",
             [
-                ("User", {"style": "bold"}),
-                ("Role", {}),
-                ("Owned Projects", {"justify": "right"}),
-                ("Assigned Tasks", {"justify": "right"}),
-                ("Completed Tasks", {"justify": "right"}),
+                ("User", {"style": "bold", "overflow": "fold"}),
+                ("Role", {"no_wrap": True}),
+                ("Owned Projects", {"justify": "right", "no_wrap": True}),
+                ("Assigned Tasks", {"justify": "right", "no_wrap": True}),
+                ("Completed Tasks", {"justify": "right", "no_wrap": True}),
             ],
         )
         for row in workload:
