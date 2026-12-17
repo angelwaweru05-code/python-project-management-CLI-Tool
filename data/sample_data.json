@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "users": [
+    {
+      "id": "U-0001",
+      "name": "Alex Morgan",
+      "email": "alex.morgan@example.com",
+      "role": "admin",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "U-0002",
+      "name": "Priya Shah",
+      "email": "priya.shah@example.com",
+      "role": "member",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "U-0003",
+      "name": "Daniel Okafor",
+      "email": "daniel.okafor@example.com",
+      "role": "member",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    }
+  ],
+  "projects": [
+    {
+      "id": "P-0001",
+      "title": "CLI Tool",
+      "description": "Build a friendly command-line project management tool for the team.",
+      "owner_id": "U-0001",
+      "status": "active",
+      "due_date": "2027-02-28",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "P-0002",
+      "title": "API Integration",
+      "description": "Connect the tracker to the team's reporting dashboard.",
+      "owner_id": "U-0002",
+      "status": "active",
+      "due_date": "2027-03-15",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "P-0003",
+      "title": "Developer Handbook",
+      "description": "Refresh onboarding docs and engineering conventions.",
+      "owner_id": "U-0001",
+      "status": "completed",
+      "due_date": "2027-01-15",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-0001",
+      "project_id": "P-0001",
+      "title": "Design CLI command structure",
+      "description": "Agree on command names, flags, and help text.",
+      "status": "todo",
+      "priority": "high",
+      "due_date": "2027-01-10",
+      "assignee_ids": [
+        "U-0001",
+        "U-0002"
+      ],
+      "completed_at": null,
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "T-0002",
+      "project_id": "P-0001",
+      "title": "Implement add-task command",
+      "description": "Parse options, validate input, and persist the new task.",
+      "status": "in_progress",
+      "priority": "high",
+      "due_date": "2027-01-20",
+      "assignee_ids": [
+        "U-0002"
+      ],
+      "completed_at": null,
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "T-0003",
+      "project_id": "P-0001",
+      "title": "Add comprehensive pytest suite",
+      "description": "Cover models, persistence, and every CLI command.",
+      "status": "done",
+      "priority": "medium",
+      "due_date": "2026-12-16",
+      "assignee_ids": [
+        "U-0003"
+      ],
+      "completed_at": "2026-12-15T16:20:00+00:00",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "T-0004",
+      "project_id": "P-0001",
+      "title": "Write README and usage examples",
+      "description": "Document installation, commands, and the data schema.",
+      "status": "todo",
+      "priority": "medium",
+      "due_date": "2027-02-05",
+      "assignee_ids": [],
+      "completed_at": null,
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "T-0005",
+      "project_id": "P-0002",
+      "title": "Map webhook events",
+      "description": "List each event and the project or task it updates.",
+      "status": "in_progress",
+      "priority": "critical",
+      "due_date": "2027-01-25",
+      "assignee_ids": [
+        "U-0002",
+        "U-0003"
+      ],
+      "completed_at": null,
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "T-0006",
+      "project_id": "P-0002",
+      "title": "Handle retry logic",
+      "description": "Back off and retry failed dashboard syncs safely.",
+      "status": "todo",
+      "priority": "high",
+      "due_date": "2026-12-10",
+      "assignee_ids": [
+        "U-0002"
+      ],
+      "completed_at": null,
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "T-0007",
+      "project_id": "P-0003",
+      "title": "Draft onboarding checklist",
+      "description": "List accounts, tools, and first-week goals for new developers.",
+      "status": "done",
+      "priority": "medium",
+      "due_date": "2026-12-05",
+      "assignee_ids": [
+        "U-0001"
+      ],
+      "completed_at": "2026-12-04T11:05:00+00:00",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    },
+    {
+      "id": "T-0008",
+      "project_id": "P-0003",
+      "title": "Review with engineering team",
+      "description": "Walk through the draft and collect feedback.",
+      "status": "done",
+      "priority": "medium",
+      "due_date": "2026-12-12",
+      "assignee_ids": [
+        "U-0001",
+        "U-0002"
+      ],
+      "completed_at": "2026-12-11T15:45:00+00:00",
+      "created_at": "2026-12-17T06:36:19+00:00",
+      "updated_at": "2026-12-17T06:36:19+00:00"
+    }
+  ]
+}
