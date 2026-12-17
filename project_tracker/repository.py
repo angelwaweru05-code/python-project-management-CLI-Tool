@@ -137,7 +137,8 @@ class ProjectTracker:
             if task.id in self._tasks:
                 raise StorageError(f"Duplicate task ID '{task.id}' in data file.")
             if any(
-                existing.title.casefold() == task.title.casefold() for existing in project.tasks[:-1]
+                existing is not task and existing.title.casefold() == task.title.casefold()
+                for existing in project.tasks
             ):
                 raise StorageError(
                     f"Project '{project.title}' has duplicate task title '{task.title}' in data file."
@@ -257,7 +258,7 @@ class ProjectTracker:
             items = [project for project in items if project.owner is owner]
             hint = f" Check the project title or owner '{owner.name}'."
         else:
-            hint = " Add --user to narrow the search by owner."
+            hint = " Use a project ID, or add --user to narrow the search by owner."
         return self._match(
             items,
             identifier,
@@ -272,10 +273,10 @@ class ProjectTracker:
         if project is not None:
             parent = self.get_project(project)
             items = list(parent.tasks)
-            hint = f" Check project '{parent.title}' or add --project to narrow the search."
+            hint = f" Check the task title in project '{parent.title}'."
         else:
             items = list(self._tasks.values())
-            hint = " Add --project to narrow the search."
+            hint = " Use a task ID, or add --project to narrow the search."
         return self._match(
             items,
             identifier,
