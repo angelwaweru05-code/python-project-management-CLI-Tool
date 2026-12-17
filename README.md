@@ -49,14 +49,36 @@ All runtime and development dependencies are declared in [`Pipfile`](Pipfile) an
 
 ## Quick Start
 
-**Requirements:** Python 3.10+ and Git. The included `Pipfile.lock` was generated with Python 3.12.
+**Requirements:** Python 3.10+ and Git. The included `Pipfile.lock` was generated with Python 3.12. Pipenv is optional—use whichever option below matches the tools installed on your machine.
 
-### Option A — Pipenv (recommended)
+### Already set up in this workspace?
+
+A `.venv` virtual environment may already exist in this folder. If so, activate it and run the tool directly—nothing needs to be reinstalled:
 
 ```bash
-git clone git@github.com:angelwaweru05-code/python-project-management-CLI-Tool.git
-cd python-project-management-CLI-Tool
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+project-tracker --help
+python -m pytest                     # optional: run the test suite
+```
 
+Once activated, `pipenv`, `pytest`, and `project-tracker` are all available inside that environment. The system shell cannot see them until you activate `.venv` (or call `.venv/bin/pipenv` / `.venv/bin/project-tracker` directly).
+
+### Option A — Pipenv
+
+Install Pipenv first if your system does not have it (`pipenv: command not found`):
+
+```bash
+# Ubuntu / Debian
+sudo apt install pipenv
+
+# Alternatively, with pip or pipx already installed:
+python3 -m pip install --user pipenv
+# pipx install pipenv
+```
+
+Then, from the repository root:
+
+```bash
 pipenv install --dev
 pipenv run pip install -e .          # installs the `project-tracker` command
 pipenv run project-tracker --help
@@ -64,7 +86,7 @@ pipenv run project-tracker --help
 
 If you prefer not to install the package, `pipenv run python -m project_tracker --help` works from the repository root without any extra step.
 
-### Option B — venv and pip
+### Option B — venv and pip (no Pipenv required)
 
 ```bash
 python3 -m venv .venv
